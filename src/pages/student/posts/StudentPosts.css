@@ -1,0 +1,455 @@
+
+.student-posts-page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 32px;
+  background: #f8fafc;
+  color: #1e293b;
+}
+
+/* ================= HEADER ================= */
+
+.student-posts-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.student-posts-eyebrow {
+  display: inline-block;
+  color: #6366f1;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  margin-bottom: 10px;
+}
+
+.student-posts-header h1 {
+  color: #172033;
+  font-size: 30px;
+  font-weight: 800;
+  margin: 0 0 9px;
+  letter-spacing: -0.7px;
+}
+
+.student-posts-header p {
+  color: #8490a3;
+  font-size: 14px;
+  margin: 0;
+}
+
+.student-posts-header-icon {
+  width: 58px;
+  height: 58px;
+  min-width: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eef2ff;
+  color: #6366f1;
+  border-radius: 18px;
+}
+
+/* ================= TOOLBAR ================= */
+
+.student-posts-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.student-posts-search {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 16px;
+  background: #fff;
+  border: 1px solid #e8edf4;
+  border-radius: 12px;
+  color: #94a3b8;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.student-posts-search:focus-within {
+  border-color: #818cf8;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.08);
+}
+
+.student-posts-search input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #1e293b;
+  font-size: 14px;
+}
+
+.student-posts-search input::placeholder {
+  color: #a0aabc;
+}
+
+.student-posts-filter {
+  width: 190px;
+  height: 48px;
+  padding: 0 14px;
+  background: #fff;
+  border: 1px solid #e8edf4;
+  border-radius: 12px;
+  color: #475569;
+  font-size: 14px;
+  outline: none;
+  cursor: pointer;
+}
+
+.student-posts-filter:focus {
+  border-color: #818cf8;
+}
+
+/* ================= COUNT ================= */
+
+.student-posts-count {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.student-posts-count span {
+  color: #7b8798;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ================= POSTS LIST ================= */
+
+.student-posts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.student-post-card {
+  padding: 24px;
+  background: #fff;
+  border: 1px solid #edf0f5;
+  border-radius: 17px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.student-post-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(30, 41, 59, 0.055);
+}
+
+/* ================= POST TOP ================= */
+
+.student-post-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 19px;
+  border-bottom: 1px solid #f0f2f6;
+}
+
+.student-post-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.student-post-avatar {
+  width: 46px;
+  height: 46px;
+  min-width: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #eef2ff;
+  color: #6366f1;
+  border-radius: 14px;
+}
+
+.student-post-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.student-post-author h3 {
+  color: #273449;
+  font-size: 14px;
+  font-weight: 750;
+  margin: 0 0 6px;
+}
+
+.student-post-author span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #98a2b3;
+  font-size: 12px;
+}
+
+.student-post-subject {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 12px;
+  background: #f1f5ff;
+  color: #6366f1;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 750;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+/* ================= POST CONTENT ================= */
+
+.student-post-content {
+  padding: 21px 0;
+}
+
+.student-post-content h2 {
+  color: #1e293b;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.5;
+  margin: 0 0 12px;
+}
+
+.student-post-content p {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.9;
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ================= POST FOOTER ================= */
+
+.student-post-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 15px;
+  border-top: 1px solid #f0f2f6;
+}
+
+.student-post-footer span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #8994a6;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ================= STATES ================= */
+
+.student-posts-state {
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 30px 20px;
+  background: #fff;
+  border: 1px solid #edf0f5;
+  border-radius: 17px;
+}
+
+.student-posts-state p {
+  color: #8490a3;
+  font-size: 14px;
+  margin: 12px 0 0;
+}
+
+.student-posts-state h3 {
+  color: #273449;
+  font-size: 18px;
+  font-weight: 750;
+  margin: 16px 0 0;
+}
+
+.student-posts-empty-icon {
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eef2ff;
+  color: #6366f1;
+  border-radius: 20px;
+}
+
+.student-posts-spinner {
+  color: #6366f1;
+  animation: student-posts-spin 1s linear infinite;
+}
+
+@keyframes student-posts-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.student-posts-error p {
+  color: #dc2626;
+}
+
+.student-posts-error button {
+  margin-top: 17px;
+  padding: 10px 20px;
+  background: #6366f1;
+  color: #fff;
+  border: none;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.student-posts-error button:hover {
+  background: #4f46e5;
+}
+
+/* ================= PAGINATION ================= */
+
+.student-posts-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 28px;
+  padding: 15px 0;
+}
+
+.student-posts-pagination span {
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.student-posts-pagination button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 14px;
+  background: #fff;
+  color: #475569;
+  border: 1px solid #e5eaf1;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.student-posts-pagination button:hover:not(:disabled) {
+  color: #6366f1;
+  border-color: #a5b4fc;
+  background: #f8faff;
+}
+
+.student-posts-pagination button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 768px) {
+  .student-posts-page {
+    padding: 22px 16px;
+  }
+
+  .student-posts-header h1 {
+    font-size: 25px;
+  }
+
+  .student-posts-header-icon {
+    width: 49px;
+    height: 49px;
+    min-width: 49px;
+    border-radius: 14px;
+  }
+
+  .student-posts-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .student-posts-search,
+  .student-posts-filter {
+    width: 100%;
+  }
+
+  .student-post-card {
+    padding: 19px;
+  }
+
+  .student-post-content h2 {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 480px) {
+  .student-posts-page {
+    padding: 18px 12px;
+  }
+
+  .student-posts-header {
+    align-items: flex-start;
+  }
+
+  .student-posts-header h1 {
+    font-size: 22px;
+  }
+
+  .student-posts-header p {
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+  .student-post-card {
+    padding: 16px;
+  }
+
+  .student-post-card-top {
+    align-items: flex-start;
+  }
+
+  .student-post-subject {
+    padding: 6px 8px;
+    font-size: 10px;
+  }
+
+  .student-post-content p {
+    font-size: 13px;
+  }
+
+  .student-posts-pagination {
+    gap: 9px;
+  }
+
+  .student-posts-pagination button {
+    padding: 9px;
+    font-size: 12px;
+  }
+
+  .student-posts-pagination span {
+    font-size: 11px;
+  }
+}

@@ -1,0 +1,702 @@
+
+/* =========================================
+   STUDENT DASHBOARD - EDUORA
+========================================= */
+
+.student-dashboard {
+  width: 100%;
+  color: #202b45;
+  animation: studentFadeIn 0.4s ease;
+}
+
+@keyframes studentFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   WELCOME HEADER
+========================================= */
+
+.student-welcome {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  overflow: hidden;
+  padding: 38px 40px;
+  margin-bottom: 26px;
+  background: linear-gradient(115deg, #f0f4ff 0%, #f7f4ff 55%, #eef8ff 100%);
+  border: 1px solid #e8ebf8;
+  border-radius: 22px;
+}
+
+.student-welcome::after {
+  content: "";
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  right: 100px;
+  top: -150px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+  pointer-events: none;
+}
+
+.student-welcome > div:first-child {
+  position: relative;
+  z-index: 1;
+}
+
+.student-eyebrow {
+  display: inline-block;
+  color: #7182c5;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  margin-bottom: 13px;
+}
+
+.student-welcome h1 {
+  color: #202b45;
+  font-size: 29px;
+  font-weight: 750;
+  letter-spacing: -0.8px;
+  margin: 0 0 10px;
+}
+
+.student-welcome p {
+  color: #7e899f;
+  font-size: 14px;
+  margin: 0;
+  line-height: 1.7;
+}
+
+.welcome-icon {
+  position: relative;
+  z-index: 1;
+  width: 78px;
+  height: 78px;
+  flex-shrink: 0;
+  border-radius: 23px;
+  background: rgba(255, 255, 255, 0.85);
+  color: #7182ce;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 30px rgba(78, 91, 153, 0.09);
+}
+
+.welcome-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+/* =========================================
+   STATISTICS
+========================================= */
+
+.student-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 17px;
+  margin-bottom: 26px;
+}
+
+.student-stat-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-width: 0;
+  padding: 23px 19px;
+  background: #fff;
+  border: 1px solid #edf0f6;
+  border-radius: 18px;
+  transition: all 0.25s ease;
+}
+
+.student-stat-card:hover {
+  transform: translateY(-4px);
+  border-color: #dfe5f7;
+  box-shadow: 0 12px 30px rgba(40, 54, 100, 0.07);
+}
+
+.student-stat-icon {
+  width: 49px;
+  height: 49px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 15px;
+}
+
+.student-stat-icon.blue {
+  color: #5276d7;
+  background: #edf2ff;
+}
+
+.student-stat-icon.purple {
+  color: #9270d5;
+  background: #f3edff;
+}
+
+.student-stat-icon.green {
+  color: #3da987;
+  background: #eaf8f2;
+}
+
+.student-stat-icon.orange {
+  color: #df9951;
+  background: #fff4e8;
+}
+
+.student-stat-info {
+  min-width: 0;
+}
+
+.student-stat-info > span {
+  display: block;
+  color: #858fa4;
+  font-size: 12px;
+  font-weight: 550;
+}
+
+.student-stat-info h2 {
+  color: #26334e;
+  font-size: 27px;
+  font-weight: 750;
+  letter-spacing: -0.6px;
+  margin: 5px 0 3px;
+}
+
+.student-stat-info small {
+  color: #a0a8b8;
+  font-size: 11px;
+}
+
+.stat-arrow {
+  position: absolute;
+  top: 17px;
+  right: 16px;
+  color: #c0c8d8;
+  transition: 0.2s ease;
+}
+
+.student-stat-card:hover .stat-arrow {
+  color: #7182c5;
+  transform: translate(2px, -2px);
+}
+
+/* =========================================
+   MAIN DASHBOARD GRID
+========================================= */
+
+.student-dashboard-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(300px, 1fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+.student-panel {
+  min-width: 0;
+  padding: 25px;
+  background: #fff;
+  border: 1px solid #edf0f6;
+  border-radius: 19px;
+  transition: box-shadow 0.25s ease;
+}
+
+.student-panel:hover {
+  box-shadow: 0 8px 25px rgba(40, 54, 100, 0.035);
+}
+
+.student-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 23px;
+}
+
+.student-panel-header h3 {
+  color: #293650;
+  font-size: 16px;
+  font-weight: 750;
+  letter-spacing: -0.2px;
+  margin: 0 0 6px;
+}
+
+.student-panel-header p {
+  color: #9aa3b4;
+  font-size: 12px;
+  margin: 0;
+}
+
+.student-panel-header > svg {
+  color: #8492bd;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.student-text-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border: none;
+  border-radius: 8px;
+  background: #f3f5ff;
+  color: #687bc5;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.student-text-btn:hover {
+  color: #fff;
+  background: #7182c5;
+}
+
+.student-outline-btn {
+  width: 100%;
+  padding: 12px;
+  margin-top: 18px;
+  border: 1px solid #e5e9f3;
+  border-radius: 10px;
+  background: #fff;
+  color: #687bc5;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.student-outline-btn:hover {
+  background: #f5f6ff;
+  border-color: #cbd4f1;
+}
+
+/* =========================================
+   LESSONS
+========================================= */
+
+.student-lessons-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.student-lesson-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 17px 10px;
+  margin: 0 -10px;
+  border-bottom: 1px solid #f0f2f7;
+  border-radius: 10px;
+  transition: background 0.2s ease;
+}
+
+.student-lesson-item:hover {
+  background: #f9faff;
+}
+
+.student-lesson-item:first-child {
+  padding-top: 10px;
+}
+
+.student-lesson-item:last-child {
+  padding-bottom: 10px;
+  border-bottom: none;
+}
+
+.lesson-icon,
+.quiz-icon {
+  width: 47px;
+  height: 47px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+}
+
+.lesson-icon.blue {
+  color: #5276d7;
+  background: #edf2ff;
+}
+
+.lesson-icon.purple {
+  color: #9270d5;
+  background: #f3edff;
+}
+
+.lesson-icon.green {
+  color: #3da987;
+  background: #eaf8f2;
+}
+
+.lesson-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.lesson-details h4,
+.quiz-details h4 {
+  color: #34405a;
+  font-size: 13px;
+  font-weight: 700;
+  margin: 0 0 7px;
+  overflow-wrap: anywhere;
+}
+
+.lesson-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  color: #929caf;
+  font-size: 11px;
+  margin-bottom: 6px;
+}
+
+.lesson-details > small {
+  color: #a6adba;
+  font-size: 10px;
+}
+
+.lesson-play-btn {
+  width: 37px;
+  height: 37px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 11px;
+  background: #f0f3ff;
+  color: #7586c9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.lesson-play-btn:hover {
+  color: #fff;
+  background: #7182c5;
+  transform: scale(1.06);
+}
+
+/* =========================================
+   CENTERS
+========================================= */
+
+.student-quizzes-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.student-quiz-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 15px 0;
+  border-bottom: 1px solid #f0f2f7;
+}
+
+.student-quiz-item:first-child {
+  padding-top: 0;
+}
+
+.student-quiz-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.quiz-icon {
+  color: #8a70ce;
+  background: #f3efff;
+  overflow: hidden;
+}
+
+.quiz-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.quiz-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.quiz-details h4 {
+  margin-bottom: 6px;
+}
+
+.quiz-details > span {
+  display: inline-block;
+  color: #9ba4b5;
+  font-size: 11px;
+}
+
+/* =========================================
+   ANNOUNCEMENTS & QUIZ ATTEMPTS
+========================================= */
+
+.student-announcements-list {
+  display: flex;
+  flex-direction: column;
+  gap: 21px;
+}
+
+.student-announcement {
+  display: flex;
+  gap: 14px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #f0f2f7;
+}
+
+.student-announcement:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.announcement-dot {
+  width: 9px;
+  height: 9px;
+  flex-shrink: 0;
+  margin-top: 5px;
+  border-radius: 50%;
+  background: #7889d1;
+  box-shadow: 0 0 0 4px #eff2ff;
+}
+
+.student-announcement h4 {
+  color: #34405a;
+  font-size: 13px;
+  font-weight: 700;
+  margin: 0 0 7px;
+}
+
+.student-announcement p {
+  color: #929bad;
+  font-size: 11px;
+  line-height: 1.8;
+  margin: 0 0 8px;
+  overflow-wrap: anywhere;
+}
+
+.student-announcement small {
+  display: block;
+  color: #aab1bd;
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+/* =========================================
+   EMPTY STATES
+========================================= */
+
+.student-empty-state {
+  min-height: 135px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px;
+  color: #a3acc0;
+  background: #fafbfe;
+  border: 1px dashed #e5e9f2;
+  border-radius: 13px;
+}
+
+.student-empty-state svg {
+  color: #8998cb;
+}
+
+.student-empty-state p {
+  color: #9aa3b4;
+  font-size: 12px;
+  margin: 0;
+  text-align: center;
+}
+
+/* =========================================
+   LOADING & ERROR STATES
+========================================= */
+
+.student-dashboard-state {
+  min-height: 55vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: #7d89a3;
+  text-align: center;
+}
+
+.student-loader {
+  width: 40px;
+  height: 40px;
+  border: 3px solid #e9edfa;
+  border-top-color: #7182c5;
+  border-radius: 50%;
+  animation: studentSpin 0.8s linear infinite;
+}
+
+@keyframes studentSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.student-state-icon {
+  width: 65px;
+  height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 18px;
+  background: #f0f3ff;
+  color: #7182c5;
+}
+
+.student-state-icon.error {
+  background: #fff0f0;
+  color: #dc7777;
+}
+
+.student-dashboard-state h3 {
+  color: #293650;
+  font-size: 19px;
+  margin: 0;
+}
+
+.student-dashboard-state p {
+  max-width: 450px;
+  color: #929bad;
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.student-retry-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 18px;
+  margin-top: 8px;
+  border: none;
+  border-radius: 10px;
+  background: #7182c5;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.student-retry-btn:hover {
+  background: #596cad;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1200px) {
+  .student-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 992px) {
+  .student-dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 576px) {
+  .student-welcome {
+    padding: 25px 20px;
+    border-radius: 17px;
+  }
+
+  .student-welcome h1 {
+    font-size: 21px;
+  }
+
+  .student-welcome p {
+    max-width: 230px;
+    font-size: 12px;
+  }
+
+  .welcome-icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 16px;
+  }
+
+  .welcome-icon svg {
+    width: 28px;
+  }
+
+  .student-stats-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .student-stat-card {
+    padding: 18px;
+  }
+
+  .student-panel {
+    padding: 19px 16px;
+    border-radius: 15px;
+  }
+
+  .student-panel-header h3 {
+    font-size: 15px;
+  }
+
+  .student-lesson-item {
+    gap: 10px;
+  }
+
+  .lesson-icon,
+  .quiz-icon {
+    width: 41px;
+    height: 41px;
+  }
+
+  .lesson-meta {
+    gap: 5px;
+  }
+
+  .student-announcements-list {
+    gap: 17px;
+  }
+}
+.student-lesson-item.clickable {
+  cursor: pointer;
+}
+
+.student-lesson-item.clickable:focus-visible {
+  outline: 2px solid #7182c5;
+  outline-offset: 3px;
+}

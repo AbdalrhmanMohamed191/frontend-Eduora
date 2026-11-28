@@ -1,0 +1,399 @@
+
+.cst-page {
+  min-height: 100%;
+  padding: 30px;
+  background: #f8f8fc;
+  color: #29283d;
+}
+
+.cst-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.cst-eyebrow {
+  color: #7770d8;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.cst-header h1 {
+  margin: 8px 0;
+  font-size: 28px;
+  font-weight: 750;
+}
+
+.cst-header p {
+  margin: 0;
+  color: #9291a3;
+  font-size: 13px;
+}
+
+.cst-header-icon,
+.cst-status-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  color: #716bd1;
+  background: #f0efff;
+  border-radius: 13px;
+}
+
+.cst-center-selector,
+.cst-status-card,
+.cst-form {
+  background: #fff;
+  border: 1px solid #eeedf4;
+  border-radius: 14px;
+}
+
+.cst-center-selector {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 17px 20px;
+  margin-bottom: 18px;
+}
+
+.cst-center-selector label {
+  color: #9997a9;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.cst-center-selector select {
+  flex: 1;
+  min-width: 0;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid #e8e7f0;
+  border-radius: 9px;
+  background: white;
+  color: #34324d;
+  outline: none;
+}
+
+.cst-reload {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 42px;
+  padding: 0 13px;
+  border: 1px solid #e8e7f0;
+  border-radius: 9px;
+  background: #fff;
+  color: #716bd1;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.cst-status-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 19px 21px;
+  margin-bottom: 20px;
+}
+
+.cst-status-info {
+  flex: 1;
+}
+
+.cst-status-info h3 {
+  font-size: 14px;
+  margin: 0 0 5px;
+}
+
+.cst-status-info p {
+  color: #9998a9;
+  font-size: 11px;
+  margin: 0;
+}
+
+.cst-status-badge {
+  padding: 7px 12px;
+  border-radius: 20px;
+  background: #f0efff;
+  color: #716bd1;
+  font-size: 11px;
+  font-weight: 750;
+  text-transform: capitalize;
+}
+
+.cst-status-badge.approved {
+  color: #26845b;
+  background: #eaf7f0;
+}
+
+.cst-status-badge.pending {
+  color: #a97727;
+  background: #fff5df;
+}
+
+.cst-status-badge.rejected {
+  color: #b94d4d;
+  background: #fff0f0;
+}
+
+.cst-form {
+  padding: 25px;
+}
+
+.cst-form-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+  color: #7770d8;
+}
+
+.cst-form-heading h2 {
+  color: #302f45;
+  font-size: 16px;
+  margin: 0 0 6px;
+}
+
+.cst-form-heading p {
+  color: #9998a9;
+  font-size: 12px;
+  margin: 0;
+}
+
+.cst-fields-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.cst-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.cst-field label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #65647a;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.cst-field input,
+.cst-field textarea {
+  width: 100%;
+  padding: 12px 13px;
+  border: 1px solid #e9e8f0;
+  border-radius: 9px;
+  background: #fff;
+  color: #34324d;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.cst-field input {
+  height: 45px;
+}
+
+.cst-field textarea {
+  resize: vertical;
+  min-height: 105px;
+}
+
+.cst-field input:focus,
+.cst-field textarea:focus {
+  border-color: #7770d8;
+}
+
+.cst-field input::placeholder,
+.cst-field textarea::placeholder {
+  color: #b5b4c2;
+}
+
+.cst-field small {
+  align-self: flex-end;
+  color: #a3a2b1;
+  font-size: 10px;
+}
+
+.cst-full {
+  grid-column: 1 / -1;
+}
+
+.cst-divider {
+  height: 1px;
+  background: #f0eff5;
+  margin: 28px 0;
+}
+
+.cst-subjects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.cst-subject {
+  padding: 9px 14px;
+  border-radius: 9px;
+  background: #f1f0ff;
+  color: #655fc2;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.cst-subjects > p {
+  color: #9998a9;
+  font-size: 12px;
+}
+
+.cst-info {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px;
+  margin-top: 18px;
+  border-radius: 9px;
+  background: #f7f7ff;
+  color: #7770c9;
+  font-size: 11px;
+}
+
+.cst-form-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid #f0eff5;
+}
+
+.cst-form-footer > span {
+  color: #9998a9;
+  font-size: 11px;
+}
+
+.cst-save {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-width: 145px;
+  height: 44px;
+  padding: 0 17px;
+  border: none;
+  border-radius: 9px;
+  background: #716bd1;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.cst-save:hover {
+  background: #5e58bc;
+}
+
+.cst-save:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.cst-alert {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  margin-bottom: 18px;
+  border-radius: 10px;
+  font-size: 12px;
+}
+
+.cst-alert-error {
+  color: #b94d4d;
+  background: #fff2f2;
+  border: 1px solid #f3d3d3;
+}
+
+.cst-alert-success {
+  color: #26845b;
+  background: #effaf3;
+  border: 1px solid #d3efdc;
+}
+
+.cst-empty,
+.cst-loading {
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #7770d8;
+}
+
+.cst-empty h3 {
+  color: #34324d;
+  margin: 15px 0 5px;
+}
+
+.cst-empty p,
+.cst-loading p {
+  color: #9998a9;
+  font-size: 12px;
+}
+
+.cst-spin {
+  animation: cst-rotate 1s linear infinite;
+}
+
+@keyframes cst-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 700px) {
+  .cst-page {
+    padding: 18px;
+  }
+
+  .cst-header h1 {
+    font-size: 23px;
+  }
+
+  .cst-center-selector {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .cst-fields-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cst-full {
+    grid-column: auto;
+  }
+
+  .cst-form {
+    padding: 18px;
+  }
+
+  .cst-form-footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .cst-save {
+    width: 100%;
+  }
+}

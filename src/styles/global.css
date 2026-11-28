@@ -1,0 +1,125 @@
+
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+
+:root {
+  font-family: "DM Sans", sans-serif;
+
+  --primary: #635bdb;
+  --primary-dark: #5148c5;
+  --primary-light: #efedff;
+
+  --secondary: #17b890;
+
+  --text-primary: #20243a;
+  --text-secondary: #85899c;
+
+  --background: #f7f8fc;
+  --surface: #ffffff;
+  --border: #eceef4;
+
+  --success: #17b890;
+  --danger: #ed6474;
+  --warning: #f2b84b;
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+
+  --shadow-sm: 0 4px 20px rgba(32, 36, 58, 0.04);
+  --shadow-md: 0 10px 35px rgba(32, 36, 58, 0.07);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "DM Sans", sans-serif;
+  background: var(--background);
+  color: var(--text-primary);
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.app-placeholder {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 15% 20%, #e9e6ff 0, transparent 30%),
+    radial-gradient(circle at 85% 80%, #e1f8f1 0, transparent 30%),
+    var(--background);
+}
+
+.placeholder-content {
+  text-align: center;
+  padding: 48px 35px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  max-width: 440px;
+  width: 100%;
+}
+
+.brand-logo {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--primary);
+  color: white;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 32px;
+  font-weight: 800;
+  border-radius: 19px;
+}
+
+.placeholder-content h1 {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 27px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.placeholder-content p {
+  color: var(--text-secondary);
+  margin-bottom: 22px;
+}
+
+.placeholder-content span {
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+::selection {
+  background: var(--primary-light);
+  color: var(--primary-dark);
+}
