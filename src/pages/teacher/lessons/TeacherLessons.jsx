@@ -509,13 +509,13 @@ const TeacherLessons = () => {
     } else {
       payload.append("videoUrl", form.videoUrl.trim());
     }
-    console.log("VIDEO UPLOAD CHECK:", {
-  videoMode,
-  hasVideoFile: !!videoFile,
-  fileName: videoFile?.name,
-  fileSize: videoFile?.size,
-  formDataHasVideo: payload.has("video")
-});
+//     console.log("VIDEO UPLOAD CHECK:", {
+//   videoMode,
+//   hasVideoFile: !!videoFile,
+//   fileName: videoFile?.name,
+//   fileSize: videoFile?.size,
+//   formDataHasVideo: payload.has("video")
+// });
 
     try {
       setSaving(true);

@@ -134,9 +134,9 @@ const TeacherPosts = () => {
 
       setCenters(normalizedCenters);
 
-      console.log("Teacher Centers:", normalizedCenters);
+      // console.log("Teacher Centers:", normalizedCenters);
     } catch (err) {
-      console.error("Fetch Teacher Centers Error:", err);
+      // console.error("Fetch Teacher Centers Error:", err);
       setCenters([]);
     } finally {
       setCentersLoading(false);

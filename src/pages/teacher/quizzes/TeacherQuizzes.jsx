@@ -160,27 +160,29 @@ const TeacherQuizzes = () => {
   // CENTERS
   // ==========================================
 
-  const fetchCenters = async () => {
-    try {
-      const response = await api.get("/teacher-dashboard/stats");
+const fetchCenters = async () => {
+  try {
+    const response = await api.get("/teacher-dashboard/stats");
 
-      const data = response.data?.data || {};
+    const data = response.data?.data || response.data || {};
 
-      console.log("TEACHER DASHBOARD STATS:", data);
+    const centersList = Array.isArray(data.centers)
+      ? data.centers
+      : [];
 
-      const centersList = getList(data, [
-        "centers",
-        "myCenters"
-      ]);
+    // Extract actual center data from relationship objects
+    const normalizedCenters = centersList
+      .map((item) => item.center || item)
+      .filter((center) => center && (center._id || center.id));
 
-      console.log("CENTERS:", centersList);
+    // console.log("NORMALIZED CENTERS:", normalizedCenters);
 
-      setCenters(centersList);
-    } catch (err) {
-      console.error("Fetch centers:", err);
-      setCenters([]);
-    }
-  };
+    setCenters(normalizedCenters);
+  } catch (error) {
+    console.error("Fetch centers error:", error);
+    setCenters([]);
+  }
+};
 
   const getCurrentCenterId = () => {
     if (workspace === "personal") return "";
@@ -192,13 +194,13 @@ const TeacherQuizzes = () => {
     return getId(selectedCenter);
   };
 
-  const getCenterName = () => {
-    const selectedCenter = centers.find(
-      (center) => getId(center) === workspace
-    );
+const getCenterName = () => {
+  const selectedCenter = centers.find(
+    (center) => getId(center) === workspace
+  );
 
-    return selectedCenter?.name || "Center";
-  };
+  return selectedCenter?.name || "Center";
+};
 
   // ==========================================
   // QUIZZES
@@ -662,8 +664,8 @@ const TeacherQuizzes = () => {
       } else {
         const endpoint = getCreateEndpoint();
 
-        console.log("Creating quiz endpoint:", endpoint);
-        console.log("Selected workspace:", workspace);
+        // console.log("Creating quiz endpoint:", endpoint);
+        // console.log("Selected workspace:", workspace);
 
         await api.post(endpoint, payload);
       }
@@ -710,11 +712,11 @@ const TeacherQuizzes = () => {
 
       const endpoint = getCreateEndpoint();
 
-      console.log("Creating and publishing quiz:", {
-        endpoint,
-        workspace,
-        centerId: getCurrentCenterId()
-      });
+      // console.log("Creating and publishing quiz:", {
+      //   endpoint,
+      //   workspace,
+      //   centerId: getCurrentCenterId()
+      // });
 
       const response = await api.post(
         endpoint,
@@ -1157,51 +1159,64 @@ const TeacherQuizzes = () => {
         </div>
       </header>
 
+    
       {/* WORKSPACE */}
-      <div className="quizzes-workspace">
-        <button
-          type="button"
-          className={`workspace-option ${
-            workspace === "personal" ? "active" : ""
-          }`}
-          onClick={() => {
-            setWorkspace("personal");
-            setPage(1);
-            setSearch("");
-            setSubject("");
-            setStatus("all");
-          }}
-        >
-          <UserRound size={18} />
-          Personal Workspace
-        </button>
+<div className="quizzes-workspace">
 
-        {centers.map((center) => {
-          const centerId = getId(center);
+  <button
+    type="button"
+    className={`workspace-option ${
+      workspace === "personal" ? "active" : ""
+    }`}
+    onClick={() => {
+      setWorkspace("personal");
+      setPage(1);
+      setSearch("");
+      setSubject("");
+      setStatus("all");
+    }}
+  >
+    <UserRound size={18} />
+    Personal Workspace
+  </button>
 
-          if (!centerId) return null;
+  <div className="quizzes-center-select">
+    <Building2 size={18} />
 
-          return (
-            <button
-              type="button"
-              key={centerId}
-              className={`workspace-option ${
-                workspace === centerId ? "active" : ""
-              }`}
-              onClick={() => {
-                setWorkspace(centerId);
-                setPage(1);
-                setSearch("");
-                setSubject("");
-                setStatus("all");
-              }}
-            >
-              <Building2 size={18} />
-              {center.name || "Center"}
-            </button>
-          );
-        })}
-      </div>
+    <select
+      value={workspace === "personal" ? "" : workspace}
+      onChange={(e) => {
+        const centerId = e.target.value;
+
+        setWorkspace(centerId || "personal");
+        setPage(1);
+        setSearch("");
+        setSubject("");
+        setStatus("all");
+      }}
+      disabled={centers.length === 0}
+    >
+      <option value="">
+        {centers.length === 0
+          ? "No Centers Available"
+          : "Choose Center"}
+      </option>
+
+      {centers.map((center) => {
+        const centerId = getId(center);
+
+        if (!centerId) return null;
+
+        return (
+          <option key={centerId} value={centerId}>
+            {center.name || center.center?.name || "Center"}
+          </option>
+        );
+      })}
+    </select>
+  </div>
+
+</div>
 
       {/* SUMMARY */}
       <div className="quizzes-summary">

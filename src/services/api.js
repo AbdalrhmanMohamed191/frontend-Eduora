@@ -30,10 +30,10 @@ const normalizeApiUrl = (url) => {
 
 const API_URL = normalizeApiUrl(RAW_API_URL);
 
-console.log("========== EDUORA API CONFIG ==========");
-console.log("IS PRODUCTION:", IS_PRODUCTION);
-console.log("API URL:", API_URL);
-console.log("=======================================");
+// console.log("========== EDUORA API CONFIG ==========");
+// console.log("IS PRODUCTION:", IS_PRODUCTION);
+// console.log("API URL:", API_URL);
+// console.log("=======================================");
 
 // ========================================
 // MAIN API INSTANCE

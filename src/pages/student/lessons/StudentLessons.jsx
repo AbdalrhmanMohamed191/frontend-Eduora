@@ -963,10 +963,10 @@ const StudentLessons = () => {
 
       const lessonData = response.data?.data?.lesson || null;
 
-      console.log("FULL LESSON DATA:", lessonData);
-      console.log("VIDEO OBJECT:", lessonData?.video);
-      console.log("VIDEO URL:", lessonData?.video?.url);
-      console.log("VIDEO URL FIELD:", lessonData?.videoUrl);
+      // console.log("FULL LESSON DATA:", lessonData);
+      // console.log("VIDEO OBJECT:", lessonData?.video);
+      // console.log("VIDEO URL:", lessonData?.video?.url);
+      // console.log("VIDEO URL FIELD:", lessonData?.videoUrl);
 
       setSelectedLesson(lessonData);
     } catch (err) {

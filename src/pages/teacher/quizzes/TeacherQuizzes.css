@@ -2018,3 +2018,51 @@
     padding: 10px;
   }
 }
+/* ==========================================
+   CENTER DROPDOWN
+========================================== */
+
+.quizzes-center-select {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 220px;
+  padding: 0 14px;
+  border: 1px solid #e5e1f2;
+  border-radius: 12px;
+  background: #fff;
+  color: #7568d8;
+  transition: border-color 0.2s ease;
+}
+
+.quizzes-center-select select {
+  width: 100%;
+  min-width: 0;
+  padding: 13px 4px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #333;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.quizzes-center-select:focus-within {
+  border-color: #7568d8;
+}
+
+.quizzes-center-select select:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+@media (max-width: 600px) {
+  .quizzes-workspace {
+    flex-wrap: wrap;
+  }
+
+  .quizzes-center-select {
+    width: 100%;
+    min-width: 0;
+  }
+}

@@ -89,13 +89,13 @@ function Register() {
       });
 
     } catch (error) {
-      console.log("REGISTER ERROR:", error);
-      console.log("STATUS:", error.response?.status);
-      console.log(
-        "REQUEST URL:",
-        error.config?.baseURL + error.config?.url
-      );
-      console.log("SERVER RESPONSE:", error.response?.data);
+      // console.log("REGISTER ERROR:", error);
+      // console.log("STATUS:", error.response?.status);
+      // console.log(
+      //   "REQUEST URL:",
+      //   error.config?.baseURL + error.config?.url
+      // );
+      // console.log("SERVER RESPONSE:", error.response?.data);
 
       const message =
         error.response?.data?.message ||
